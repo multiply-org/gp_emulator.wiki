@@ -50,6 +50,10 @@ Generally speaking, software will request to read in the emulator storage for a 
 In the past, I have considered using HDF5. I sort of gave up because `h5py` is very stubborn and more difficult to store than needed. So for some time Python `.npz` files were also used. This isn't great, as it's not a standard format, and lots of the metadtaa were encoded in the e.g. the filename, which isn't a great idea. 
 
 ## Implementation
+### HDF5
 
-The HDF5 interface is around halfway there in the main codebase, although it is missing a lot of the metadata, but it might help as a start. I'm not sure how to best store metadata, and possibly band denominations.
+The HDF5 interface is around halfway there in the main codebase, although it is missing a lot of the metadata, but it might help as a start. I'm not sure how to best store metadata, and possibly band denominations. 
+**Thoughts** I'm not very happy about HDF5: it adds an extra dependency for something that's not very flexible. The only real advantage is that you can have a monolithic "emulator library file". 
 
+### Plain file structure
+After all, the previous structure can also be stored in a bunch of plain binary files (zipped if it makes sense, although the data are already compressed by definition!) inside folders, with some metadata stored in YAML or some other plan text format. This also makes the library available to other languages, and it's not that hard to implement.  
